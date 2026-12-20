@@ -22,3 +22,6 @@ Python, FastAPI, SQLAlchemy, SQLite, Pydantic, Docker, логирование, U
 1) Собрать образ из Dockerfile
 2) Запустить контейнер на порту 8000
 3) Открыть документацию в браузере
+
+## База данных
+Для запуска замените `password` в `database.py` на свой пароль от PostgreSQL.
