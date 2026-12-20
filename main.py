@@ -17,7 +17,7 @@ app = FastAPI()
 
 Base.metadata.create_all(bind=engine)
 
-# Зависимость для получения сессии БД
+# для зависимостей
 def get_db():
     db = SessionLocal()
     try:
@@ -31,10 +31,10 @@ def read_root():
 
 @app.post("/shorten", response_model=UrlResponse)
 def shorten_url(url_data: UrlCreate, db: Session = Depends(get_db)):
-    # Генерируем случайный код
+    # генер. случ. код
     short_code = "".join(random.choices(string.ascii_letters + string.digits, k=6))
     
-    # Создаем объект и сохраняем в БД
+
     new_link = UrlItem(original_url=url_data.original_url, short_code=short_code)
     db.add(new_link)
     db.commit()
