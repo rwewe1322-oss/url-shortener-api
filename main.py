@@ -45,6 +45,6 @@ def shorten_url(url_data: UrlCreate, db: Session = Depends(get_db)):
 @app.get("/{short_code}")
 def redirect_to_url(short_code: str, db: Session = Depends(get_db)):
     link = db.query(UrlItem).filter(UrlItem.short_code == short_code).first()
-    if not link:
+    if link is None:
         raise HTTPException(status_code=404, detail="Не найдено")
     return RedirectResponse(url=link.original_url)
