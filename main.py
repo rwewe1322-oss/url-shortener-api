@@ -26,7 +26,7 @@ def get_db():
         db.close()
 
 @app.get("/")
-def read_root():
+def home():
     return {"message": "Сервис коротких ссылок работает"}
 
 @app.post("/shorten", response_model=UrlResponse)
@@ -41,7 +41,7 @@ def shorten_url(url_data: UrlCreate, db: Session = Depends(get_db)):
     db.refresh(new_link)
     logger.info(f'Создана короткая ссылка: {short_code} для {url_data.original_url}')
     return {"short_url": short_code, "original_url": url_data.original_url}
-
+# перенос по ссылке если есть в базе
 @app.get("/{short_code}")
 def redirect_to_url(short_code: str, db: Session = Depends(get_db)):
     link = db.query(UrlItem).filter(UrlItem.short_code == short_code).first()
