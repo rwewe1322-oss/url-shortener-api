@@ -18,7 +18,7 @@ app = FastAPI()
 Base.metadata.create_all(bind=engine)
 
 # для зависимостей
-def get_db():
+def get_session():
     db = SessionLocal()
     try:
         yield db
